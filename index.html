@@ -1,0 +1,831 @@
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+<!-- BOTON DARK MODE -->
+
+<button onclick="toggleDarkMode()"
+style="
+position:fixed;
+bottom:20px;
+left:20px;
+z-index:999;
+padding:15px;
+border:none;
+border-radius:50%;
+cursor:pointer;
+font-size:1.2rem;
+">
+
+🌙
+
+</button>
+
+<!-- CESTA -->
+
+<div class="cart-button">
+
+<button onclick="toggleCart()">
+
+🧺 Cesta (<span id="cart-count">0</span>)
+
+</button>
+
+</div>
+
+<div id="cart">
+
+<h2>🛒 Tu cesta</h2>
+
+<ul id="cart-items"></ul>
+
+<h3 style="
+margin-top:15px;
+color:#3a4d39;
+">
+
+Total: $
+<span id="total">0</span>
+
+</h3>
+
+<a href="https://wa.me/56985293163?text=Hola%20La%20Huerta%20Digital%2C%20quiero%20finalizar%20mi%20pedido"
+target="_blank"
+style="
+display:block;
+width:100%;
+padding:15px;
+margin-top:15px;
+background:#ece3ce;
+color:#3a4d39;
+text-align:center;
+border-radius:16px;
+text-decoration:none;
+font-weight:700;
+box-shadow:0 8px 20px rgba(0,0,0,.12);
+">
+
+📱 Finalizar pedido
+
+</a>
+
+<a href="https://www.bancoestado.cl"
+target="_blank"
+class="btn btn-main"
+style="
+display:block;
+text-align:center;
+margin-top:12px;
+">
+
+🏦 Ir a BancoEstado
+
+</a>
+
+<a href="https://banco.santander.cl"
+target="_blank"
+class="btn btn-main"
+style="
+display:block;
+text-align:center;
+margin-top:12px;
+">
+
+💳 Ir a Santander
+
+</a>
+
+</div>
+
+<!-- HEADER -->
+
+<header>
+
+<div class="hero">
+
+<div class="hero-text">
+
+<h1>🌱 La Huerta Digital</h1>
+
+<p>
+
+Frutas y verduras frescas con una experiencia moderna, rápida y elegante.
+
+</p>
+
+<div class="buttons">
+
+<a href="#productos" class="btn btn-main">
+
+Ver productos
+
+</a>
+
+<a href="https://wa.me/56985293163?text=Hola%20La%20Huerta%20Digital"
+target="_blank"
+class="btn btn-outline">
+
+WhatsApp
+
+</a>
+
+</div>
+
+</div>
+
+</div>
+
+</header>
+
+<!-- PRODUCTOS -->
+
+<section id="productos">
+
+<div class="container">
+
+<h2 class="section-title">
+
+Productos destacados
+
+</h2>
+
+<!-- BUSCADOR -->
+
+<input
+type="text"
+id="search"
+placeholder="🔎 Buscar productos..."
+onkeyup="searchProducts()"
+style="
+width:100%;
+padding:15px;
+border:none;
+border-radius:18px;
+margin-bottom:35px;
+font-size:1rem;
+box-shadow:0 8px 20px rgba(0,0,0,.08);
+">
+
+<div class="products">
+
+<!-- NARANJAS -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1611080626919-7cf5a9dbab5b?q=80&w=1200&auto=format&fit=crop" alt="Naranjas">
+
+<div class="card-content">
+
+<h3>Naranjas</h3>
+
+<div class="price">$1.990/kg</div>
+
+<p>Jugosas y llenas de vitamina C.</p>
+
+<button onclick="addToCart('Naranjas', 1990)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+<!-- LIMONES -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1590502593747-42a996133562?q=80&w=1200&auto=format&fit=crop" alt="Limones">
+
+<div class="card-content">
+
+<h3>Limones</h3>
+
+<div class="price">$1.590/kg</div>
+
+<p>Perfectos para jugos y comidas.</p>
+
+<button onclick="addToCart('Limones', 1590)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+<!-- PALTAS -->
+
+<div class="card">
+
+<img src="https://paltahass.cl/wp-content/uploads/2022/11/Aguacate-2-1024x678.jpg" alt="Paltas">
+
+<div class="card-content">
+
+<h3>Paltas Premium</h3>
+
+<div class="price">$4.490/kg</div>
+
+<p>Extra cremosas y seleccionadas.</p>
+
+<button onclick="addToCart('Paltas Premium', 4490)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+<!-- PEPINOS -->
+
+<div class="card">
+
+<img src="https://herograespeciales.com/wp-content/uploads/2019/11/shutterstock_724777696-pepinos-scaled.jpg" alt="Pepinos">
+
+<div class="card-content">
+
+<h3>Pepinos</h3>
+
+<div class="price">$1.190/unidad</div>
+
+<p>Crujientes y frescos.</p>
+
+<button onclick="addToCart('Pepinos', 1190)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+<!-- PIMENTONES -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1563565375-f3fdfdbefa83?q=80&w=1200&auto=format&fit=crop" alt="Pimentones">
+
+<div class="card-content">
+
+<h3>Pimentones</h3>
+
+<div class="price">$1.990/kg</div>
+
+<p>Coloridos y perfectos para cocinar.</p>
+
+<button onclick="addToCart('Pimentones', 1990)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+<!-- DURAZNOS -->
+
+<div class="card">
+
+<img src="https://agrichem.mx/wp-content/uploads/2018/09/Durazno-1024x768.jpg">
+
+<div class="card-content">
+
+<h3>Duraznos</h3>
+
+<div class="price">$2.790/kg</div>
+
+<p>Jugosos, dulces y frescos.</p>
+
+<button onclick="addToCart('Duraznos', 2790)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+<!-- PERAS -->
+
+<div class="card">
+
+<img src="https://content.cuerpomente.com/medio/2024/05/28/pera_8ea4bd9a_240528181735_1200x630.jpg" alt="Peras">
+
+<div class="card-content">
+
+<h3>Peras</h3>
+
+<div class="price">$2.490/kg</div>
+
+<p>Peras suaves y naturalmente dulces.</p>
+
+<button onclick="addToCart('Peras', 2490)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+
+
+<!-- POROTOS VERDES -->
+
+<div class="card">
+
+<img src="https://granjamagdalena.cl/cdn/shop/products/poroto-verde-corte-frances-1-kg-aprox-congelados-granja-magdalena-711263.jpg?v=1680328747" alt="Porotos Verdes">
+
+<div class="card-content">
+
+<h3>Porotos Verdes</h3>
+
+<div class="price">$1.990/kg</div>
+
+<p>Tiernos y recién cosechados.</p>
+
+<button onclick="addToCart('Porotos Verdes' , 1990)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+
+<!-- Alcachofas -->
+
+<div class="card">
+
+<img src="https://sembralia.com/cdn/shop/articles/alcachofas_3d8da3e5-47d3-46ec-9c69-47bf967006a1.jpg?v=1737478631" alt="Alcachofas">
+
+<div class="card-content">
+
+<h3>Alcachofas</h3>
+
+<div class="price">$1.690/kg</div>
+
+<p>Tiernos y recién cosechados.</p>
+
+<button onclick="addToCart('Alcachofas' , 1690)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+
+
+<!-- Coliflor-->
+
+<div class="card">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdFsFa21oo-JgVpsT73fqRMR2b1rsK68SXwQ&s" alt="Repollo">
+
+<div class="card-content">
+
+<h3>Coliflor</h3>
+
+<div class="price">$1.890/kg</div>
+
+<p>Listos para comer y disfrutar.</p>
+
+<button onclick="addToCart('Coliflor' , 1890)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1577069861033-55d04cec4ef5?q=80&w=1200&auto=format&fit=crop" alt="Frambuesas">
+
+<div class="card-content">
+
+<h3>Frambuesas</h3>
+
+<div class="price">$3.490/caja</div>
+
+<p>
+Pequeñas, frescas y deliciosas.
+</p>
+
+<button onclick="addToCart('Frambuesas' , 3490)" class="btn btn-main">
+
+Agregar a la cesta
+
+</button>
+
+</div>
+</div>
+
+
+
+<!-- Repollo -->
+
+<div class="card">
+
+<img src="https://s1.abcstatics.com/media/bienestar/2021/02/10/repollo-ficha-kk2C--1248x698@abc.jpg" alt="Repollo">
+
+<div class="card-content">
+
+<h3>Repollo</h3>
+
+<div class="price">$1.590/kg</div>
+
+<p>TRecién cosechados.</p>
+
+<button onclick="addToCart('Repollo' , 1590)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+
+
+<!-- LENTEJAS -->
+
+<div class="card">
+
+<img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRfXPoNgcVHjBVoxvniwVVfCn8Y6RlTS2Xjvw&s" alt="Lentejas">
+
+<div class="card-content">
+
+<h3>Lentejas</h3>
+
+<div class="price">$1.690/kg</div>
+
+<p>Legumbres nutritivas y saludables.</p>
+
+<button onclick="addToCart('Lentejas' , 1690)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+<!-- PAPAS -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1518977676601-b53f82aba655?q=80&w=1200&auto=format&fit=crop" alt="Papas">
+
+<div class="card-content">
+
+<h3>Papas</h3>
+
+<div class="price">$1.290/kg</div>
+
+<p>Papas frescas ideales para todo tipo de comidas.</p>
+
+<button onclick="addToCart('Papas' , 1290)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+<!-- CEBOLLAS -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1508747703725-719777637510?q=80&w=1200&auto=format&fit=crop" alt="Cebollas">
+
+<div class="card-content">
+
+<h3>Cebollas</h3>
+
+<div class="price">$1.490/kg</div>
+
+<p>Cebollas frescas y llenas de sabor.</p>
+
+<button onclick="addToCart('Cebollas' , 1490)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+<!-- ZANAHORIAS -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1447175008436-054170c2e979?q=80&w=1200&auto=format&fit=crop" alt="Zanahorias">
+
+<div class="card-content">
+
+<h3>Zanahorias</h3>
+
+<div class="price">$1.390/kg</div>
+
+<p>Crujientes y perfectas para ensaladas.</p>
+
+<button onclick="addToCart('Zanahorias' , 1390)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+<!-- ARVEJAS -->
+
+<div class="card">
+
+<img src="https://www.fecoagro.com.ar/wp-content/uploads/2020/05/Arvejas.jpg" alt="Arvejas">
+
+<div class="card-content">
+
+<h3>Arvejas</h3>
+
+<div class="price">$2.190/kg</div>
+
+<p>Arvejas verdes frescas y nutritivas.</p>
+
+<button onclick="addToCart('Arvejas' , 2190)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+<!-- CHOCLOS -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1551754655-cd27e38d2076?q=80&w=1200&auto=format&fit=crop" alt="Choclos">
+
+<div class="card-content">
+
+<h3>Choclos</h3>
+
+<div class="price">$990/unidad</div>
+
+<p>Choclos dulces y recién cosechados.</p>
+
+<button onclick="addToCart('Choclos' , 990)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+<!-- PLÁTANOS -->
+
+<div class="card">
+
+<img src="https://s1.abcstatics.com/media/bienestar/2019/07/25/platano-beneficios-kIyF--1248x698@abc.jpg" alt="Plátanos">
+
+<div class="card-content">
+
+<h3>Plátanos</h3>
+
+<div class="price">$1.890/kg</div>
+
+<p>Plátanos dulces y llenos de energía.</p>
+
+<button onclick="addToCart('Plátanos' , 1890)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+<!-- KIWI -->
+
+<div class="card">
+
+<img src="https://www.finedininglovers.es/sites/default/files/styles/1_1_768x768/public/article_content_images/kiwi%C2%A9iStock.jpg.webp?itok=ZPGw425G" alt="Kiwi">
+
+<div class="card-content">
+
+<h3>Kiwi</h3>
+
+<div class="price">$2.790/kg</div>
+
+<p>Kiwi fresco rico en vitamina C.</p>
+
+<button onclick="addToCart('Kiwi' , 2790)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+<!-- CAQUI -->
+
+<div class="card">
+
+<img src="https://5aldia.cl/wp-content/uploads/2018/03/maqui.jpg" alt="Caqui">
+
+<div class="card-content">
+
+<h3>Caqui</h3>
+
+<div class="price">$3.290/kg</div>
+
+<p>Fruta dulce y suave de temporada.</p>
+
+<button onclick="addToCart('Caqui' , 3290)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+<!-- GRANADA -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1541344999736-83eca272f6fc?q=80&w=1200&auto=format&fit=crop" alt="Granada">
+
+<div class="card-content">
+
+<h3>Granada</h3>
+
+<div class="price">$3.990/kg</div>
+
+<p>Granadas frescas y llenas de antioxidantes.</p>
+
+<button onclick="addToCart('Granada' , 3990)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+<!-- TOMATES -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1592924357228-91a4daadcfea?q=80&w=1200&auto=format&fit=crop" alt="Tomates">
+
+<div class="card-content">
+
+<h3>Tomates</h3>
+
+<div class="price">$1.990/kg</div>
+
+<p>Tomates frescos y jugosos.</p>
+
+<button onclick="addToCart('Tomates' , 1990)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+<!-- CILANTRO -->
+
+<div class="card">
+
+<img src="https://i.blogs.es/78b1e0/foto-apertura-cilantro/840_560.jpg" alt="Cilantro">
+
+<div class="card-content">
+
+<h3>Cilantro</h3>
+
+<div class="price">$790/unidad</div>
+
+<p>Cilantro fresco y aromático.</p>
+
+<button onclick="addToCart('Cilantro' , 790)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+<!-- PEREJIL -->
+
+<div class="card">
+
+<img src="https://image.tuasaude.com/media/article/tx/vd/perejil_58352.jpg" alt="Perejil">
+
+<div class="card-content">
+
+<h3>Perejil</h3>
+
+<div class="price">$790/unidad</div>
+
+<p>Perejil fresco ideal para cocinar.</p>
+
+<button onclick="addToCart('Perejil' , 790)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+<!-- AJÍ -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1588252303782-cb80119abd6d?q=80&w=1200&auto=format&fit=crop" alt="Ají">
+
+<div class="card-content">
+
+<h3>Ají</h3>
+
+<div class="price">$1.290/kg</div>
+
+<p>Ají fresco con gran sabor.</p>
+
+
+<button onclick="addToCart('Ají' , 1290)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+<!-- GARBANZOS -->
+
+<div class="card">
+
+<img src="https://deliciaskitchen.b-cdn.net/wp-content/uploads/2020/09/garbanzo-propiedades-beneficios-y-contraindicaciones.jpg" alt="Garbanzos">
+
+<div class="card-content">
+
+<h3>Garbanzos</h3>
+
+<div class="price">$1.990/kg</div>
+
+<p>Legumbres nutritivas y saludables.</p>
+
+<button onclick="addToCart('Garbanzos' , 1990)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+<!-- APIO -->
+
+<div class="card">
+
+<img src="https://image.tuasaude.com/media/article/eh/qs/apio_59384.jpg" alt="Apio">
+
+<div class="card-content">
+
+<h3>Apio</h3>
+
+<div class="price">$1.190/unidad</div>
+
+<p>Apio fresco y crujiente.</p>
+
+<button onclick="addToCart('Apio' , 1190)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+<!-- ZAPALLO -->
+
+<div class="card">
+
+<img src="https://images.unsplash.com/photo-1502741338009-cac2772e18bc?q=80&w=1200&auto=format&fit=crop" alt="Zapallo">
+
+<div class="card-content">
+
+<h3>Zapallo</h3>
+
+<div class="price">$1.590/kg</div>
+
+<p>Zapallo fresco perfecto para sopas y cremas.</p>
+
+<button onclick="addToCart('Zapallo', 1590)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+<!-- BETERRAGA -->
+
+<div class="card">
+
+<img src="https://www.reporteagricola.cl/files/684204e069f84_1200x719.jpg" alt="Beterraga">
+
+<div class="card-content">
+
+<h3>Beterraga</h3>
+
+<div class="price">$1.390/kg</div>
+
+<p>Beterragas frescas y llenas de color.</p>
+
+<button onclick="addToCart('Beterraga', 1390)" class="btn btn-main">
+Agregar a la cesta
+</button>
+
+</div>
+</div>
+
+</div>
+</div>
+</section>
+
+</button>
+
+</div>
+</div>
+
+</div>
+
+</div>
+
+</section>
